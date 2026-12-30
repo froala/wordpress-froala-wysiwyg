@@ -84,13 +84,13 @@ class Froala_Editor {
 	 * @return bool
 	 */
 	public function froala_get_filter_data ($object = null, $filter = null, $priority = null) {
-		$active_filters = $object->callbacks[$priority];
+		$active_filters = isset( $object->callbacks[$priority] ) ? $object->callbacks[$priority] : null;
 
 		if (is_array($active_filters) || is_object($active_filters)) {
 
 			foreach ($active_filters as $callback) {
 
-				if ( in_array( $filter, $callback['function'] ) ) {
+				if ( is_array( $callback['function'] ) && in_array( $filter, $callback['function'] ) ) {
 					$this->custom_scripts        = $callback['function'][0]->custom_scripts;
 					$this->custom_scripts_status = $callback['function'][0]->custom_scripts_status;
 
@@ -148,15 +148,14 @@ class Froala_Editor {
 				$editor_options = '{\'key\':\''.$licence_key.'\'}';
 			}
 
-			$content = "\t\t" . '<script>function initFroalaEditor(){ new FroalaEditor(\''.$element_selector.'\','.$editor_options.');}
-			window.onload = initFroalaEditor;
-			    </script>' . "\n";
+			$content = 'function initFroalaEditor(){ new FroalaEditor(\''.$element_selector.'\','.$editor_options.');}
+			window.onload = initFroalaEditor;';
 
 			$this->froala_enque_editor_script($content);
 			$filter = $this->froala_get_filters_for('froala_after_public_init');
 
 			if ( $filter !== 'none') {
-				$filter = $this->froala_get_filter_data('froala_editor_after','10');
+				$filter = $this->froala_get_filter_data($filter,'froala_editor_after','10');
 			}
 
 			if (isset($this->custom_scripts_status) && $this->custom_scripts_status == 'after') {
@@ -323,7 +322,9 @@ class Froala_Editor {
 	 */
 	public function froala_enque_editor_script ($content = null) {
 
-		wp_enqueue_script( 'editor-init', plugins_url('public/js/plugins/editor-init.js',dirname( __FILE__ )));
+		// No file to load, the handle only carries the inline script.
+		wp_register_script( 'editor-init', false, array( 'froala_editor' ), $this->version );
+		wp_enqueue_script( 'editor-init' );
 		wp_add_inline_script( 'editor-init', $content );
 	}
 
@@ -497,7 +498,8 @@ class Froala_Editor {
 	 * @param null $content     * Must be the actual javascript content. e.g alert('test')
 	 */
 	public function froala_add_inline_js ($content = null) {
-		wp_enqueue_script( 'froala-custom-scripts-js', plugins_url('public/js/plugins/editor-init.js',dirname( __FILE__ )), array(), '1' );
+		wp_register_script( 'froala-custom-scripts-js', false, array(), $this->version );
+		wp_enqueue_script( 'froala-custom-scripts-js' );
 		wp_add_inline_script( 'froala-custom-scripts-js', $content );
 	}
 

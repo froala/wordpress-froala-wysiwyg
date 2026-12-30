@@ -9,9 +9,11 @@
  * Plugin Name:       Froala-Wysiwyg
  * Plugin URI:        http://froala.com
  * Description:       This plugin will add advance rich text editing capabilities to your WordPress CMS.
- * On activation will replace the default editor on the admin area. The plugin is easily scalable
+ * On activation will replace the classic editor on the admin area. The plugin is easily scalable
  * using the public part of the plugin.
- * Version:           1.0.2
+ * Version:           6.0.0
+ * Requires at least: 6.9
+ * Requires PHP:      7.4
  * Author:            Radu
  * Author URI:        www.froala.com
  * License:           GPL-2.0+

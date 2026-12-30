@@ -57,6 +57,15 @@ class Froala_Admin {
 	public $custom_scripts = array();
 
 	public $custom_scripts_status = '';
+
+	/**
+	 * The hook suffix of the plugin settings page.
+	 *
+	 * @access   private
+	 * @var      string|false    $plugin_screen_hook_suffix    Returned by add_menu_page().
+	 */
+	private $plugin_screen_hook_suffix = '';
+
 	/**
 	 * Initialize the class and set its properties.
 	 *
@@ -95,7 +104,6 @@ class Froala_Admin {
 
 		wp_register_style('froala_editor_css',plugin_dir_url( __FILE__ ) . 'css/froala_editor.css');
 		wp_register_style('froala_style_css',plugin_dir_url( __FILE__ ) . 'css/froala_style.css');
-		wp_register_style('froala_admin_css',plugin_dir_url( __FILE__ ) . 'css/froala-admin.css');
 		wp_register_style('font_asm','https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css');
 
 
@@ -119,7 +127,6 @@ class Froala_Admin {
 		wp_register_style('filestack_css',plugin_dir_url( __FILE__ ) .'css/plugins/filestack.css');
 		wp_enqueue_style('froala_editor_css');
 		wp_enqueue_style('froala_style_css');
-		wp_enqueue_style('froala_admin_css');
 		wp_enqueue_style('font_asm');
 
 		wp_enqueue_style('code_view_css');
@@ -159,13 +166,11 @@ class Froala_Admin {
 		 * class.
 		 */
 
-		wp_register_script('froala_admin',plugin_dir_url( __FILE__ ) . 'js/froala-admin.js');
 		wp_register_script('froala_editor',plugin_dir_url( __FILE__ ) . 'js/froala_editor.min.js');
 		
 		wp_register_script('froala_markdown',plugin_dir_url( __FILE__ ) . 'js/plugins/markdown.min.js');
 		wp_register_script('froala_track_changes',plugin_dir_url( __FILE__ ) . 'js/plugins/track_changes.min.js');
 		
-		wp_enqueue_script('froala_admin');
 		wp_enqueue_script('froala_editor');
 		
 		wp_enqueue_script('froala_markdown');
@@ -298,7 +303,6 @@ class Froala_Admin {
 			array('name'=>'table'),
 			array('name'=>'trim_video'),
 			array('name'=>'url'),
-			array('name'=>'files_manager'),
 			array('name'=>'markdown'),
 			array('name'=>'track_changes'),
 			array('name'=>'word_counter'),
@@ -331,6 +335,13 @@ class Froala_Admin {
 	 */
 	public function froala_editor ($settings, $editor_id = null) {
 
+		// WordPress also runs this filter on the block editor screen, before the page is printed.
+		// There is no #content field to replace there, so leave the page as it is.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( $screen && $screen->is_block_editor() ) {
+			return $settings;
+		}
 
 	    if (isset($this->custom_scripts_status) && $this->custom_scripts_status == 'before') {
 		    $this->froala_set_custom_script();
