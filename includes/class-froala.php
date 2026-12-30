@@ -66,7 +66,7 @@ class Froala {
 	public function __construct() {
 
 		$this->plugin_name = 'froala';
-		$this->version = '1.0.0';
+		$this->version = '6.0.0';
 
 		$this->load_dependencies();
 		$this->set_locale();

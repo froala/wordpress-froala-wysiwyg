@@ -3,7 +3,13 @@
 
 ## Compatibility
 
-Version: 3.3.0 up to present versions of WordPress.
+| Plugin version | WordPress | PHP | Tested up to |
+| --- | --- | --- | --- |
+| 6.0.0 | 6.9 or newer | 7.4 or newer | WordPress 7.1 |
+
+The plugin works with the classic editor. WordPress uses the block editor by default, so install and activate the
+[Classic Editor](https://wordpress.org/plugins/classic-editor/) plugin to write posts and pages with Froala.
+On block editor screens the plugin leaves the editor unchanged.
 
 
 ## Manual Installation
@@ -22,7 +28,7 @@ when installing new plugins.
 ## Integration
 
 Go to your plugins page inside the admin area of your WordPress installation and activate the plugin.
-**The plugin will replace the default editor**.
+**The plugin will replace the classic editor**. See [Compatibility](#compatibility) if your site uses the block editor.
 
 
 ## Usage
